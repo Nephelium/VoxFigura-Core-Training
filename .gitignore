@@ -1,0 +1,23 @@
+# Runtime outputs, large weights & staged release archives
+outputs/
+data/
+release_artifacts/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.onnx_data
+*.safetensors
+*.wav
+*.flac
+*.mp3
+*.npz
+*.npy
+*.tar.gz
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*

@@ -1,0 +1,28 @@
+suite: "VoxFigura Core 2.3 (M33)"
+profile: "open_only_commercial_friendly"
+description: >
+  Reproducible subset excluding all restricted (LDC/Seoul) and non-commercial (CC BY-NC) corpora.
+  Uses pure physical VTL 2.4 synthetic packs plus permissive/share-alike public corpora only.
+
+enabled_corpora:
+  synthetic:
+    - vtl_shim_50h
+    - vtl_nonuniform_anatomy
+    - vtl_narrow_trill_8h
+    - vtl_d2_v22_f2b
+    - vtl_d2_v23_palatal_lh
+  public_open:
+    - librispeech_clean_100   # CC BY 4.0
+    - aishell3                # Apache-2.0
+    - commonphone             # CC BY-SA 4.0
+    - jsut                    # CC BY-SA 4.0
+    - vocalset                # CC BY 4.0
+disabled_corpora:
+  - timit                     # LDC restricted
+  - seoul_corpus              # Research application required
+  - expresso                  # CC BY-NC 4.0
+  - gtsinger                  # CC BY-NC-SA 4.0
+  - m4singer                  # CC BY-NC-SA 4.0
+  - jvs                       # Academic non-commercial
+  - opencpop                  # Academic non-commercial
+  - extra_monosyllable        # Optional private

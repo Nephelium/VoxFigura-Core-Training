@@ -1,0 +1,52 @@
+suite: "VoxFigura Core 2.3 (M33)"
+profile: "full_research"
+sample_rate_inversion_hz: 16000
+sample_rate_vocoder_hz: 24000
+control_rate_hz: 50
+hardware_reference: "RTX 5090 24GB + 64GB RAM (BF16/TF32)"
+
+models:
+  tract2area:
+    version: "v2"
+    params_m: 1.51
+    fp16s_mib: 2.91
+    script: "scripts/03_train_tract2area.py"
+  text2prosody:
+    version: "v3.1"
+    params_m: 6.37
+    fp16s_mib: 12.31
+    languages: ["zh", "en", "ipa", "ja", "ko", "ar", "fa"]
+    silence_slot: true
+    script: "scripts/04_train_text2prosody.py"
+  vox2spk:
+    version: "v3.4"
+    params_m: 4.60
+    fp16s_mib: 8.79
+    num_speakers: 11317
+    script: "scripts/05_train_vox2spk.py"
+  vox2align:
+    version: "v2.3"
+    params_m: 19.29
+    fp16s_mib: 37.07
+    vocab_size: 252
+    script: "scripts/06_train_vox2align.py"
+  vox2tract:
+    version: "v23"
+    params_m: 12.04
+    fp16s_mib: 23.17
+    script: "scripts/07_train_vox2tract.py"
+  tract2vox:
+    version: "V5.1-Hybrid-TD-FIR"
+    params_m: 23.93
+    fp16s_mib: 45.84
+    decouple_asp_noise: true
+    asp_tilt_in_harm: false
+    upsample_mode: "linear_conv"
+    valley_guard_scale: 0.45
+    runtime_lh_vtln_scale: 0.25
+    script: "scripts/09_train_tract2vox_v51.py"
+  ipa2tract:
+    version: "v4.2"
+    params_m: 11.11
+    fp16s_mib: 21.35
+    script: "scripts/10_train_ipa2tract_v42.py"

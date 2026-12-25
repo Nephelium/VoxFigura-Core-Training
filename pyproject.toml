@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voxfigura-core-training"
+version = "2.3.0"
+description = "Open-source training, synthetic physics data generation, ONNX export, and blind evaluation suite for VoxFigura Core 2.3 (M33)"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "scipy>=1.12",
+    "soundfile>=0.12",
+    "torch>=2.5",
+    "onnx>=1.16,<2.0",
+    "onnxruntime>=1.19",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+teacher = ["transformers>=4.44"]
+eval = ["matplotlib>=3.8", "pesq>=0.0.4", "pystoi>=0.4"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["voxfigura_train*"]

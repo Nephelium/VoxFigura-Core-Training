@@ -1,0 +1,10 @@
+# Copy to paths.local.yaml or export as environment variables before running stages 00-12.
+VOXFIGURA_DATA_ROOT: "./data"
+VOXFIGURA_OUT_ROOT: "./outputs"
+VOXFIGURA_REPO_ROOT: "../VoxFigura"          # Optional: local checkout of Nephelium/VoxFigura for staging parity checks
+VOXFIGURA_VTL_SRC: "./data/vtl_src"          # Unpacked VTL 2.4 corresponding-source.zip (GPL-3.0-or-later)
+VOXFIGURA_MULTILANG_CORPUS_ROOT: "./data/external_corpora"
+VOXFIGURA_USC_TIMIT_DIR: "./data/external_corpora/USC-TIMIT"
+# Optional restricted/extra corpora or custom speaker presets (leave unset to skip automatically)
+VOXFIGURA_EXTRA_MONOSYLLABLE_DIR: ""
+VOXFIGURA_EXTRA_SPEAKER_PRESET: ""
